@@ -1,14 +1,13 @@
 import Tweet from "../schema/comment.js";
 
-export const createCommmentDb = async({content})=>{
-    try{
-        const tweet = await Tweet.create({content});
-        return tweet;
-    }
-    catch(error){
-        throw error;
-    }
-}
+export const createCommmentDb = async ({ content, imageUrl }) => {
+  try {
+    const tweet = await Tweet.create({ content, imageUrl });
+    return tweet;
+  } catch (error) {
+    throw error;
+  }
+};
 
 export const getTweets = async()=>{
     try{

@@ -14,15 +14,17 @@ export const commentctrlid = (req,res)=>{
 }
 
 export const createcomment = async(req,res)=>{
+  console.log(req.file);
     try{
+      const uploadimgUrl = req.file ? req.file.path : null;
       const response = await createTweetService({
-        content: req.body.content
+        content: req.body.content,
+        imageUrl: uploadimgUrl
       })
       return res.status(201).json({
         success:true,
         data: response,
         message: "Comment created Successfully",
-        
       })
     }
     catch(error){

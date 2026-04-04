@@ -1,9 +1,10 @@
 import express from 'express';
-import { commentctrl,commentctrlid, createcomment } from '../../controllers/commentscontroller.js';
+import { commentctrl,commentctrlid, createcomment } from '../../controllers/commentscontroller.js'; 
 // import { createManualValidator } from '../../validators/commentCreateManualValidator.js';
 
 import { validator } from '../../validators/zodValidator.js';
 import { commentZodSchema } from '../../validators/commentzodSchema.js';
+import handeImageUpload from '../../services/handelImageUpload.js';
 
 
 //create new express route
@@ -15,7 +16,7 @@ router.get('/',commentctrl);
 
 router.get('/:id', commentctrlid);
 
-router.post('/', validator(commentZodSchema), createcomment)
+router.post('/', handeImageUpload , validator(commentZodSchema), createcomment) // 'image' is the key name the client must use when sending the form data
 
 export default router;
 //This route will server the request if the path is localhost:5000/comments
