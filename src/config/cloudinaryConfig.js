@@ -16,9 +16,9 @@ cloudinary.config({
 // Setup Storage Engine
 // This tells multer-storage-cloudinary how and where to store uploaded files.
 
-const storage = new CloudinaryStorage({
+const cldStorage = new CloudinaryStorage({
   cloudinary: cloudinary,                           
-  params: async(req,file)=>{
+  params: async(req, file)=>{ // This file is provided by the multer object...and this async file is also returnes an object 
     // Extract the extension of  the file
     const  ext = path.extname(file.originalname);
     // Extract the basename of the file 
@@ -51,6 +51,6 @@ const fileFilter = (req,file,cb)=>{
 }
 
 export const upload = multer ({
-  storage:storage,
+  storage: cldStorage,
   fileFilter: fileFilter,
 });

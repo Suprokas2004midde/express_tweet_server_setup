@@ -9,7 +9,7 @@ export const createCommmentDb = async ({ content, imageUrl }) => {
   }
 };
 
-export const getTweets = async()=>{
+export const getComments = async()=>{
     try{
         const tweets = await Tweet.find();
         return tweets;
@@ -23,6 +23,16 @@ export const findbyId = async (tweetid)=>{
     try{
         const tweet = await Tweet.findById(tweetid);
         return tweet;
+    }
+    catch(error){
+        throw error;
+    }
+}
+
+export const deleteComment = async(tweetid)=>{
+    try{
+        const deleteResponse = await Tweet.findByIdAndDelete(tweetid);
+        return deleteResponse;
     }
     catch(error){
         throw error;
